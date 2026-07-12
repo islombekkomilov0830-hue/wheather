@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MultiApp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1 class="logo">MultiApp</h1>
+  <div class="topbar-controls">
+    <button id="themeToggle" class="theme-toggle" title="Toggle dark mode">🌙</button>
+    <select id="languageSelect" class="lang-select">
+      <option value="en">English</option>
+      <option value="uz">Oʻzbekcha</option>
+      <option value="ru">Русский</option>
+      <option value="zh">中文</option>
+      <option value="es">Español</option>
+      <option value="ar">العربية</option>
+      <option value="fr">Français</option>
+      <option value="de">Deutsch</option>
+      <option value="hi">हिन्दी</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+      <option value="pt">Português</option>
+      <option value="it">Italiano</option>
+      <option value="tr">Türkçe</option>
+      <option value="id">Indonesia</option>
+      <option value="vi">Tiếng Việt</option>
+      <option value="th">ไทย</option>
+      <option value="fa">فارسی</option>
+      <option value="pl">Polski</option>
+      <option value="nl">Nederlands</option>
+    </select>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="weather" data-i18n="tab_weather">Weather</button>
+  <button class="tab-btn" data-tab="currency" data-i18n="tab_currency">Currency</button>
+  <button class="tab-btn" data-tab="calculator" data-i18n="tab_calculator">Calculator</button>
+</nav>
+
+<main>
+
+  <!-- OB-HAVO -->
+  <section id="weather" class="tab-content active">
+    <div class="search-row">
+      <input type="text" id="cityInput" data-i18n-ph="weather_placeholder" placeholder="Enter city name">
+      <button id="weatherBtn" data-i18n="search_btn">Search</button>
+    </div>
+    <div id="weatherResult" class="result-box"></div>
+    <div id="forecastRow" class="forecast-row"></div>
+  </section>
+
+  <!-- VALYUTA -->
+  <section id="currency" class="tab-content">
+    <div class="search-row">
+      <input type="number" id="amountInput" data-i18n-ph="amount_placeholder" placeholder="Amount" value="1">
+    </div>
+    <div class="search-row">
+      <select id="fromCurrency"></select>
+      <button id="swapBtn" class="swap-btn" title="Swap">⇅</button>
+      <select id="toCurrency"></select>
+    </div>
+    <div class="search-row">
+      <button id="convertBtn" data-i18n="convert_btn">Convert</button>
+    </div>
+    <div id="currencyResult" class="result-box"></div>
+  </section>
+
+  <!-- KALKULYATOR -->
+  <section id="calculator" class="tab-content">
+    <div class="calc-display">
+      <div id="calcExpression" class="calc-expression"></div>
+      <div id="calcResult" class="calc-result">0</div>
+    </div>
+    <div class="calc-grid">
+      <button class="calc-btn func" data-action="clear">AC</button>
+      <button class="calc-btn func" data-action="backspace">⌫</button>
+      <button class="calc-btn func" data-action="percent">%</button>
+      <button class="calc-btn op" data-action="operator" data-value="/">÷</button>
+
+      <button class="calc-btn num" data-value="7">7</button>
+      <button class="calc-btn num" data-value="8">8</button>
+      <button class="calc-btn num" data-value="9">9</button>
+      <button class="calc-btn op" data-action="operator" data-value="*">×</button>
+
+      <button class="calc-btn num" data-value="4">4</button>
+      <button class="calc-btn num" data-value="5">5</button>
+      <button class="calc-btn num" data-value="6">6</button>
+      <button class="calc-btn op" data-action="operator" data-value="-">−</button>
+
+      <button class="calc-btn num" data-value="1">1</button>
+      <button class="calc-btn num" data-value="2">2</button>
+      <button class="calc-btn num" data-value="3">3</button>
+      <button class="calc-btn op" data-action="operator" data-value="+">+</button>
+
+      <button class="calc-btn func" data-action="sqrt">√</button>
+      <button class="calc-btn num" data-value="0">0</button>
+      <button class="calc-btn num" data-value=".">.</button>
+      <button class="calc-btn equal" data-action="equals">=</button>
+    </div>
+
+    <div class="history-box">
+      <div class="history-header">
+        <span data-i18n="history_title">History</span>
+        <button id="clearHistoryBtn" data-i18n="clear_history">Clear</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
